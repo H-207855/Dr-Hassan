@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shifa Clinic – Dr. Hassan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F2F7FA;--surface:#E3EEF4;--ink:#0E2A3D;--muted:#4C6577;--accent:#0A6AA1;--on:#fff;--ok:#12805C;--bad:#B3361F;--line:#C4D5E0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1E2B;--surface:#12303F;--ink:#EAF3F8;--muted:#9FBACB;--accent:#5BB8EB;--on:#08202F;--ok:#4FD1A0;--bad:#FF8A73;--line:#264A5E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1E2B;--surface:#12303F;--ink:#EAF3F8;--muted:#9FBACB;--accent:#5BB8EB;--on:#08202F;--ok:#4FD1A0;--bad:#FF8A73;--line:#264A5E;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Hind,system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+.hero{padding:48px 0 32px}
+h1{font:700 clamp(38px,10vw,64px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 20px}
+.st{display:inline-block;font-weight:600;margin:0 0 20px}
+.st.o{color:var(--ok)}.st.c{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.b{display:inline-block;text-decoration:none;font:600 16px Hind,system-ui,sans-serif;padding:12px 20px;border-radius:6px;border:2px solid var(--accent);color:var(--accent);background:none;cursor:pointer}
+.b.p{background:var(--accent);color:var(--on)}
+.b:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{padding:32px 0;border-top:1px solid var(--line)}
+h2{font:600 28px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 16px}
+.r{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dotted var(--line)}
+.r span:last-child{font-weight:600;text-align:right}
+.r.t{color:var(--accent)}
+.sv .r span:first-child{font-weight:500}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input,select{width:100%;font:400 17px Hind,system-ui,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.f .b{margin-top:18px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<div class="w hero">
+<h1>Dr. Hassan</h1>
+<p class="sub">Shifa Clinic. General Physician, MBBS, FCPS.<br>Bukhar, sugar, BP aur bachon ka ilaj.</p>
+<div class="st" id="st"></div>
+<div class="btns">
+<a class="b p" href="#book">Appointment lein</a>
+<a class="b" href="tel:+923001234567">Call karein</a>
+</div>
+</div>
+<div class="w"><section id="time">
+<h2>Clinic ke auqat</h2>
+<div id="tm"></div>
+</section>
+<section class="sv">
+<h2>Ilaj aur fees</h2>
+<div class="r"><span>Aam check-up</span><span>Rs. 1,500</span></div>
+<div class="r"><span>Bachon ka check-up</span><span>Rs. 1,500</span></div>
+<div class="r"><span>Bukhar, flu, infection</span><span>Rs. 1,500</span></div>
+<div class="r"><span>Sugar aur BP ki jaanch</span><span>Rs. 1,000</span></div>
+<div class="r"><span>ECG</span><span>Rs. 800</span></div>
+<div class="r"><span>Dobara dikhana (7 din ke andar)</span><span>Rs. 700</span></div>
+</section>
+<section id="book" class="f">
+<h2>Appointment lein</h2>
+<label for="n">Aap ka naam</label><input id="n" autocomplete="name">
+<label for="s">Kis cheez ke liye</label>
+<select id="s"><option>Aam check-up</option><option>Bachon ka check-up</option><option>Bukhar, flu, infection</option><option>Sugar aur BP</option><option>ECG</option><option>Dobara dikhana</option></select>
+<label for="d">Kab aana chahte hain</label>
+<select id="d"><option>Subah (10 se 2)</option><option>Shaam (5 se 9)</option></select>
+<button class="b p" id="go">WhatsApp par bhejein</button>
+</section></div>
+<footer><div class="w">Shifa Clinic, Shop 4, Main Road, Hyderabad.<br>Emergency mein nazdeeki hospital jayein.</div></footer>
+<script>
+var T=[["Monday to Thursday","10:00 se 2:00, 5:00 se 9:00"],["Friday","10:00 se 2:00, 5:00 se 7:00"],["Saturday","10:00 se 2:00, 5:00 se 9:00"],["Sunday","Band"]];
+var tm=document.getElementById("tm");
+T.forEach(function(x){var r=document.createElement("div");r.className="r"+(x[1]==="Band"?" t":"");
+var a=document.createElement("span"),b=document.createElement("span");a.textContent=x[0];b.textContent=x[1];r.appendChild(a);r.appendChild(b);tm.appendChild(r)});
+(function(){
+var n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),end=d===5?19*60:21*60,open=d!==0&&((m>=600&&m<840)||(m>=1020&&m<end));
+var s=document.getElementById("st");s.className="st "+(open?"o":"c");
+s.textContent=open?"Abhi clinic khula hai":(d===0?"Aaj clinic band hai":"Abhi clinic band hai");
+})();
+document.getElementById("go").onclick=function(){
+var n=document.getElementById("n").value.trim()||"(naam)";
+var t="Assalam o Alaikum, main "+n+". Mujhe "+document.getElementById("s").value+" ke liye "+document.getElementById("d").value+" appointment chahiye.";
+window.open("https://wa.me/923001234567?text="+encodeURIComponent(t),"_blank")};
+</script>
+</body>
+</html>
